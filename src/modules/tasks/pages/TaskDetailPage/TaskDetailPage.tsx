@@ -3,6 +3,7 @@ import { ConfirmDialog, Loading } from '@/components';
 import { PageShell } from '@/components/PageShell';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
+import { useTaskForm } from '@/contexts/TaskFormContext';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/modules/auth/hooks/useAuth';
 import { parseRouteId } from '@/utils/routeParams';
@@ -16,6 +17,7 @@ import { TaskDetailShareSection } from './TaskDetailShareSection';
 export const TaskDetailPage = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
+  const { openForm } = useTaskForm();
   const { user } = useAuth();
   const taskId = parseRouteId(id) ?? 0;
 
@@ -140,7 +142,7 @@ export const TaskDetailPage = () => {
         <TaskDetailInfo
           task={task}
           isOverdue={isOverdue}
-          onEdit={() => navigate(`/tasks?edit=${task.id}`)}
+          onEdit={() => openForm(task)}
           onDelete={handleDelete}
           isDeleting={isDeletingTask}
         />
